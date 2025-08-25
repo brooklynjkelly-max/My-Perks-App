@@ -1,20 +1,56 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { UserRole } from "@shared/schema";
 
 interface RoleSelectionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onRoleSelect: (role: string) => void;
+  onRoleSelect: (role: string, school?: string) => void;
 }
 
 export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelectionModalProps) {
+  const [selectedRole, setSelectedRole] = useState<string>("");
+  const [schoolName, setSchoolName] = useState<string>("");
+  const [step, setStep] = useState<1 | 2>(1);
+
   const { data: roles, isLoading } = useQuery<UserRole[]>({
     queryKey: ["/api/roles"],
   });
 
+  const requiresSchool = (role: string) => {
+    return role.toLowerCase().includes('student') || role.toLowerCase().includes('teacher');
+  };
+
+  const handleRoleSelection = (role: string) => {
+    setSelectedRole(role);
+    if (requiresSchool(role)) {
+      setStep(2);
+    } else {
+      onRoleSelect(role);
+      resetModal();
+    }
+  };
+
+  const handleComplete = () => {
+    onRoleSelect(selectedRole, schoolName);
+    resetModal();
+  };
+
+  const resetModal = () => {
+    setSelectedRole("");
+    setSchoolName("");
+    setStep(1);
+  };
+
+  const handleBack = () => {
+    setStep(1);
+    setSelectedRole("");
+    setSchoolName("");
+  };
+
   if (!isOpen) return null;
 
-  const getIconComponent = (iconName?: string) => {
+  const getIconComponent = (iconName: string) => {
     switch (iconName) {
       case "academic-cap":
         return (
@@ -50,7 +86,7 @@ export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelect
     }
   };
 
-  const getColorClass = (colorClass?: string) => {
+  const getColorClass = (colorClass: string) => {
     switch (colorClass) {
       case "blue": return "bg-blue-100 group-hover:bg-primary/20";
       case "green": return "bg-green-100 group-hover:bg-primary/20";
@@ -63,43 +99,100 @@ export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelect
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center min-h-screen p-4">
       <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-        <h2 className="text-2xl font-bold text-slate-900 mb-4 text-center">What describes you best?</h2>
-        <p className="text-slate-600 text-center mb-6">Select your role to see personalized offers and discounts</p>
-        
-        {isLoading ? (
-          <div className="space-y-3">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="w-full p-4 border-2 border-slate-200 rounded-lg animate-pulse">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-slate-200 rounded-lg"></div>
-                  <div className="flex-1">
-                    <div className="h-4 bg-slate-200 rounded mb-2"></div>
-                    <div className="h-3 bg-slate-200 rounded w-3/4"></div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        {step === 1 ? (
+          <>
+            <h2 className="text-2xl font-bold text-slate-900 mb-4 text-center">What describes you best?</h2>
+            <p className="text-slate-600 text-center mb-6">Select your role to see personalized offers and discounts</p>
+          </>
         ) : (
-          <div className="space-y-3">
-            {roles?.map((role) => (
-              <button
-                key={role.id}
-                onClick={() => onRoleSelect(role.name)}
-                className="w-full p-4 text-left border-2 border-slate-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group"
-                data-testid={`button-select-role-${role.id}`}
-              >
-                <div className="flex items-center space-x-3">
-                  <div className={`w-10 h-10 ${getColorClass(role.colorClass)} rounded-lg flex items-center justify-center`}>
-                    {getIconComponent(role.icon)}
-                  </div>
-                  <div>
-                    <div className="font-semibold text-slate-900">{role.name}</div>
-                    <div className="text-sm text-slate-600">{role.description}</div>
+          <>
+            <div className="flex items-center mb-4">
+              <button onClick={handleBack} className="text-slate-600 hover:text-slate-800 mr-3">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <h2 className="text-2xl font-bold text-slate-900 text-center flex-1">School Information</h2>
+            </div>
+            <p className="text-slate-600 text-center mb-6">What school do you attend or teach at?</p>
+          </>
+        )}
+        
+        {step === 1 ? (
+          isLoading ? (
+            <div className="space-y-3">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="w-full p-4 border-2 border-slate-200 rounded-lg animate-pulse">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-slate-200 rounded-lg"></div>
+                    <div className="flex-1">
+                      <div className="h-4 bg-slate-200 rounded mb-2"></div>
+                      <div className="h-3 bg-slate-200 rounded w-3/4"></div>
+                    </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {roles?.map((role) => (
+                <button
+                  key={role.id}
+                  onClick={() => handleRoleSelection(role.name)}
+                  className="w-full p-4 text-left border-2 border-slate-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-colors group"
+                  data-testid={`button-select-role-${role.id}`}
+                >
+                  <div className="flex items-center space-x-3">
+                    <div className={`w-10 h-10 ${getColorClass(role.colorClass || "")} rounded-lg flex items-center justify-center`}>
+                      {getIconComponent(role.icon || "")}
+                    </div>
+                    <div>
+                      <div className="font-semibold text-slate-900">{role.name}</div>
+                      <div className="text-sm text-slate-600">{role.description}</div>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )
+        ) : (
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                School Name
+              </label>
+              <input
+                type="text"
+                value={schoolName}
+                onChange={(e) => setSchoolName(e.target.value)}
+                placeholder="Enter your school name"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                data-testid="input-school-name"
+              />
+            </div>
+            <div className="text-xs text-slate-500">
+              This helps us show you relevant offers from your institution and nearby businesses.
+            </div>
+            <div className="flex space-x-3">
+              <button
+                onClick={() => handleComplete()}
+                disabled={!schoolName.trim()}
+                className="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                data-testid="button-complete-profile"
+              >
+                Complete Setup
               </button>
-            ))}
+              <button
+                onClick={() => {
+                  onRoleSelect(selectedRole);
+                  resetModal();
+                }}
+                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                data-testid="button-skip-school"
+              >
+                Skip
+              </button>
+            </div>
           </div>
         )}
       </div>

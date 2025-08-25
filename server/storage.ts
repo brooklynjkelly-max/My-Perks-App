@@ -1,4 +1,4 @@
-import { type Offer, type InsertOffer, type Category, type InsertCategory, type UserRole, type InsertUserRole } from "@shared/schema";
+import { type Offer, type InsertOffer, type Category, type InsertCategory, type UserRole, type InsertUserRole, type UserProfile, type InsertUserProfile } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -81,7 +81,7 @@ export class MemStorage implements IStorage {
     });
 
     // Initialize categories
-    const categories: InsertCategory[] = [
+    const categories = [
       {
         id: "software",
         name: "Software",
@@ -127,7 +127,7 @@ export class MemStorage implements IStorage {
     ];
 
     categories.forEach(category => {
-      this.createCategory(category);
+      this.categories.set(category.id, category as Category);
     });
 
     // Initialize offers
@@ -390,7 +390,9 @@ export class MemStorage implements IStorage {
       ...insertOffer,
       id,
       createdAt: new Date(),
-      isActive: insertOffer.isActive ?? true
+      isActive: insertOffer.isActive ?? true,
+      discountAmount: insertOffer.discountAmount ?? null,
+      fullDescription: insertOffer.fullDescription ?? null
     };
     this.offers.set(id, offer);
     return offer;
@@ -404,14 +406,9 @@ export class MemStorage implements IStorage {
     return this.categories.get(id);
   }
 
-  async createCategory(insertCategory: InsertCategory): Promise<Category> {
-    const category: Category = {
-      ...insertCategory,
-      id: insertCategory.id!,
-      offerCount: insertCategory.offerCount ?? 0
-    };
-    this.categories.set(category.id, category);
-    return category;
+  async createCategory(categoryData: Category): Promise<Category> {
+    this.categories.set(categoryData.id, categoryData);
+    return categoryData;
   }
 
   async getUserRoles(): Promise<UserRole[]> {
@@ -426,7 +423,9 @@ export class MemStorage implements IStorage {
     const id = insertRole.name.toLowerCase().replace(/[^a-z0-9]/g, '-');
     const role: UserRole = {
       ...insertRole,
-      id
+      id,
+      icon: insertRole.icon ?? null,
+      colorClass: insertRole.colorClass ?? null
     };
     this.userRoles.set(id, role);
     return role;

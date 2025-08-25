@@ -40,6 +40,13 @@ export const userRoles = pgTable("user_roles", {
   colorClass: text("color_class"), // CSS class for styling
 });
 
+export const userProfiles = pgTable("user_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  role: text("role").notNull(), // student, teacher, healthcare, fitness
+  schoolName: text("school_name"), // school name for students/teachers
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const insertOfferSchema = createInsertSchema(offers).omit({
   id: true,
   createdAt: true,
@@ -53,9 +60,16 @@ export const insertUserRoleSchema = createInsertSchema(userRoles).omit({
   id: true,
 });
 
+export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type InsertOffer = z.infer<typeof insertOfferSchema>;
 export type Offer = typeof offers.$inferSelect;
 export type InsertCategory = z.infer<typeof insertCategorySchema>;
 export type Category = typeof categories.$inferSelect;
 export type InsertUserRole = z.infer<typeof insertUserRoleSchema>;
 export type UserRole = typeof userRoles.$inferSelect;
+export type InsertUserProfile = z.infer<typeof insertUserProfileSchema>;
+export type UserProfile = typeof userProfiles.$inferSelect;
