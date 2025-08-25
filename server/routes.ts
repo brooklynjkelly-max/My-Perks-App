@@ -6,13 +6,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all offers with optional filters
   app.get("/api/offers", async (req, res) => {
     try {
-      const { category, role, offerType, search } = req.query;
+      const { category, role, offerType, search, school } = req.query;
       
       const filters = {
         category: category as string,
         role: role as string,
         offerType: offerType as string,
-        search: search as string
+        search: search as string,
+        school: school as string
       };
 
       // Remove undefined values

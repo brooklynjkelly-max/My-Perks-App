@@ -12,6 +12,7 @@ export interface IStorage {
     role?: string;
     offerType?: string;
     search?: string;
+    school?: string;
   }): Promise<Offer[]>;
   getOfferById(id: string): Promise<Offer | undefined>;
   createOffer(offer: InsertOffer): Promise<Offer>;
@@ -310,7 +311,137 @@ export class MemStorage implements IStorage {
         ],
         expirationDate: "Valid with .edu email",
         redemptionUrl: "https://www.notion.so/education",
-        verificationRequired: true
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // TCU-specific offers
+      {
+        name: "TCU Campus Recreation Membership",
+        company: "Texas Christian University",
+        category: "fitness",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free access to TCU's state-of-the-art Campus Recreation Center with fitness equipment, pool, and group classes.",
+        fullDescription: "All TCU students get complimentary access to the Campus Recreation Center featuring cardio and weight equipment, swimming pool, basketball courts, group fitness classes, and personal training consultations.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid TCU student ID required",
+          "Current enrollment verification",
+          "Completed recreation center orientation"
+        ],
+        redemptionSteps: [
+          "Visit the Campus Recreation Center with your TCU ID",
+          "Complete the brief orientation and waiver",
+          "Get your access activated at the front desk",
+          "Start enjoying all facilities and classes!"
+        ],
+        benefits: [
+          "24/7 access to fitness equipment",
+          "Free group fitness classes",
+          "Swimming pool and basketball courts",
+          "Personal training consultations"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://campusrec.tcu.edu/",
+        verificationRequired: true,
+        isSchoolSpecific: true,
+        eligibleSchools: ["Texas Christian University", "TCU"]
+      },
+      {
+        name: "TCU Library 24/7 Study Spaces",
+        company: "Texas Christian University",
+        category: "education",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Access to quiet study spaces, group study rooms, and research resources available 24/7 during finals.",
+        fullDescription: "TCU Library provides round-the-clock access to study spaces during exam periods, including private study rooms, collaborative spaces, research databases, and printing services.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid TCU student ID",
+          "Current enrollment status",
+          "Library orientation completed"
+        ],
+        redemptionSteps: [
+          "Tap your TCU ID at any library entrance",
+          "Reserve study rooms through the library website",
+          "Access research databases with your TCU login",
+          "Use printing stations with your ID card balance"
+        ],
+        benefits: [
+          "24/7 access during finals week",
+          "Private and group study rooms",
+          "Access to research databases",
+          "Free printing allowance"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://library.tcu.edu/",
+        verificationRequired: true,
+        isSchoolSpecific: true,
+        eligibleSchools: ["Texas Christian University", "TCU"]
+      },
+      {
+        name: "TCU Student Dining Plan Discounts",
+        company: "Texas Christian University",
+        category: "food",
+        offerType: "discount",
+        discountAmount: "Up to 15% OFF",
+        description: "Special discounts at campus dining locations and local Fort Worth restaurants partnered with TCU.",
+        fullDescription: "TCU students get exclusive discounts at all campus dining locations plus special deals at local restaurants that partner with the university. Show your Horned Frog pride and save money!",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid TCU student ID",
+          "Current enrollment verification",
+          "Some locations require meal plan"
+        ],
+        redemptionSteps: [
+          "Show your TCU student ID at participating locations",
+          "Ask about student discounts when ordering",
+          "Use the TCU Dining app for mobile ordering discounts",
+          "Check weekly specials on the dining website"
+        ],
+        benefits: [
+          "10-15% off at campus dining",
+          "Special deals at local restaurants",
+          "Exclusive student meal combos",
+          "Free drink upgrades at select locations"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://dining.tcu.edu/",
+        verificationRequired: true,
+        isSchoolSpecific: true,
+        eligibleSchools: ["Texas Christian University", "TCU"]
+      },
+      {
+        name: "TCU Software Bundle",
+        company: "Texas Christian University",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free access to Microsoft Office 365, Adobe Creative Suite, and other essential software for TCU students.",
+        fullDescription: "TCU provides all enrolled students with free access to industry-standard software including the full Microsoft Office suite, Adobe Creative Cloud, statistical software, and specialized programs for your major.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid TCU email address",
+          "Current enrollment status",
+          "Agreement to software usage terms"
+        ],
+        redemptionSteps: [
+          "Log in to the TCU Software Center with your credentials",
+          "Browse available software for your major",
+          "Download and install approved applications",
+          "Use your TCU email for activation"
+        ],
+        benefits: [
+          "Microsoft Office 365 full suite",
+          "Adobe Creative Cloud access",
+          "Statistical analysis software",
+          "Major-specific applications"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://software.tcu.edu/",
+        verificationRequired: true,
+        isSchoolSpecific: true,
+        eligibleSchools: ["Texas Christian University", "TCU"]
       }
     ];
 
@@ -351,6 +482,7 @@ export class MemStorage implements IStorage {
     role?: string; 
     offerType?: string;
     search?: string;
+    school?: string;
   }): Promise<Offer[]> {
     let offers = Array.from(this.offers.values()).filter(offer => offer.isActive);
 
@@ -377,6 +509,20 @@ export class MemStorage implements IStorage {
       );
     }
 
+    // Filter by school - include general offers and school-specific offers
+    if (filters.school) {
+      offers = offers.filter(offer => 
+        !offer.isSchoolSpecific || 
+        (offer.eligibleSchools && offer.eligibleSchools.some(school => 
+          school.toLowerCase().includes(filters.school!.toLowerCase()) ||
+          filters.school!.toLowerCase().includes(school.toLowerCase())
+        ))
+      );
+    } else {
+      // If no school specified, only show general offers (not school-specific)
+      offers = offers.filter(offer => !offer.isSchoolSpecific);
+    }
+
     return offers;
   }
 
@@ -392,7 +538,9 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       isActive: insertOffer.isActive ?? true,
       discountAmount: insertOffer.discountAmount ?? null,
-      fullDescription: insertOffer.fullDescription ?? null
+      fullDescription: insertOffer.fullDescription ?? null,
+      isSchoolSpecific: insertOffer.isSchoolSpecific ?? false,
+      eligibleSchools: insertOffer.eligibleSchools ?? null
     };
     this.offers.set(id, offer);
     return offer;

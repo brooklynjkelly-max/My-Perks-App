@@ -21,6 +21,8 @@ export const offers = pgTable("offers", {
   companyLogo: text("company_logo"), // URL or identifier
   redemptionUrl: text("redemption_url"),
   verificationRequired: boolean("verification_required").default(true),
+  isSchoolSpecific: boolean("is_school_specific").default(false), // true if offer is for specific schools
+  eligibleSchools: text("eligible_schools").array(), // array of school names that can access this offer
   createdAt: timestamp("created_at").defaultNow(),
 });
 

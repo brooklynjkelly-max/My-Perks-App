@@ -35,9 +35,13 @@ export default function Home() {
   if (selectedRole) queryParams.set('role', selectedRole.toLowerCase());
   if (selectedStatus) queryParams.set('offerType', selectedStatus);
   if (searchQuery) queryParams.set('search', searchQuery);
+  if (selectedSchool) queryParams.set('school', selectedSchool);
+
+  const queryString = queryParams.toString();
+  const apiUrl = queryString ? `/api/offers?${queryString}` : '/api/offers';
 
   const { data: offers, isLoading } = useQuery<Offer[]>({
-    queryKey: ["/api/offers", queryParams.toString()],
+    queryKey: [apiUrl],
   });
 
   const { data: stats } = useQuery<{
