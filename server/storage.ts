@@ -1,0 +1,471 @@
+import { type Offer, type InsertOffer, type Category, type InsertCategory, type UserRole, type InsertUserRole } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  // Offers
+  getOffers(): Promise<Offer[]>;
+  getOffersByCategory(category: string): Promise<Offer[]>;
+  getOffersByRole(role: string): Promise<Offer[]>;
+  getOffersBySearch(query: string): Promise<Offer[]>;
+  getOffersByFilters(filters: {
+    category?: string;
+    role?: string;
+    offerType?: string;
+    search?: string;
+  }): Promise<Offer[]>;
+  getOfferById(id: string): Promise<Offer | undefined>;
+  createOffer(offer: InsertOffer): Promise<Offer>;
+  
+  // Categories
+  getCategories(): Promise<Category[]>;
+  getCategoryById(id: string): Promise<Category | undefined>;
+  createCategory(category: InsertCategory): Promise<Category>;
+  
+  // User Roles
+  getUserRoles(): Promise<UserRole[]>;
+  getUserRoleById(id: string): Promise<UserRole | undefined>;
+  createUserRole(role: InsertUserRole): Promise<UserRole>;
+  
+  // Stats
+  getStats(role?: string): Promise<{
+    totalOffers: number;
+    freeOffers: number;
+    newOffers: number;
+    expiringSoon: number;
+  }>;
+}
+
+export class MemStorage implements IStorage {
+  private offers: Map<string, Offer>;
+  private categories: Map<string, Category>;
+  private userRoles: Map<string, UserRole>;
+
+  constructor() {
+    this.offers = new Map();
+    this.categories = new Map();
+    this.userRoles = new Map();
+    this.initializeData();
+  }
+
+  private initializeData() {
+    // Initialize user roles
+    const roles: InsertUserRole[] = [
+      {
+        name: "Student",
+        description: "High school, college, or university student",
+        icon: "academic-cap",
+        colorClass: "blue"
+      },
+      {
+        name: "Teacher/Educator", 
+        description: "K-12 teacher, professor, or educational staff",
+        icon: "light-bulb",
+        colorClass: "green"
+      },
+      {
+        name: "Healthcare Worker",
+        description: "Doctor, nurse, or medical professional", 
+        icon: "heart",
+        colorClass: "red"
+      },
+      {
+        name: "Fitness Instructor",
+        description: "Personal trainer, yoga instructor, or fitness professional",
+        icon: "bolt",
+        colorClass: "orange"
+      }
+    ];
+
+    roles.forEach(role => {
+      this.createUserRole(role);
+    });
+
+    // Initialize categories
+    const categories: InsertCategory[] = [
+      {
+        id: "software",
+        name: "Software",
+        description: "Development tools and software applications",
+        imageUrl: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
+        offerCount: 42
+      },
+      {
+        id: "education", 
+        name: "Education",
+        description: "Learning platforms and educational resources",
+        imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
+        offerCount: 28
+      },
+      {
+        id: "entertainment",
+        name: "Entertainment", 
+        description: "Streaming services and entertainment platforms",
+        imageUrl: "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
+        offerCount: 19
+      },
+      {
+        id: "fitness",
+        name: "Fitness",
+        description: "Health and fitness applications", 
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
+        offerCount: 15
+      },
+      {
+        id: "retail",
+        name: "Retail",
+        description: "Shopping and retail discounts",
+        imageUrl: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120", 
+        offerCount: 23
+      },
+      {
+        id: "food",
+        name: "Food",
+        description: "Food delivery and dining offers",
+        imageUrl: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
+        offerCount: 11
+      }
+    ];
+
+    categories.forEach(category => {
+      this.createCategory(category);
+    });
+
+    // Initialize offers
+    const offers: InsertOffer[] = [
+      {
+        name: "Canva Pro",
+        company: "Canva",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Get free access to Canva Pro with premium templates, brand kit, and advanced design tools for students.",
+        fullDescription: "Access all premium features of Canva Pro including unlimited premium templates, brand kit, team collaboration features, Magic Resize, Background Remover, and 100GB cloud storage.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student email address (.edu domain preferred)",
+          "Currently enrolled in an accredited institution", 
+          "May require periodic re-verification"
+        ],
+        redemptionSteps: [
+          "Visit Canva's education page and click 'Verify Student Status'",
+          "Enter your school email address or upload student verification",
+          "Complete verification process (usually instant)",
+          "Enjoy free Canva Pro access until graduation!"
+        ],
+        benefits: [
+          "Premium templates and elements",
+          "Brand Kit and team collaboration",
+          "Magic Resize and Background Remover", 
+          "100GB cloud storage"
+        ],
+        expirationDate: "Valid until graduation",
+        redemptionUrl: "https://www.canva.com/education/",
+        verificationRequired: true
+      },
+      {
+        name: "Spotify Premium",
+        company: "Spotify", 
+        category: "entertainment",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "Get Spotify Premium for just $4.99/month with student discount. Ad-free music, offline downloads, and more.",
+        fullDescription: "Enjoy ad-free music streaming, offline downloads, unlimited skips, and high-quality audio. Includes access to Hulu with ads at no additional cost.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student status verification",
+          "Currently enrolled in Title IV accredited institution",
+          "Annual verification required"
+        ],
+        redemptionSteps: [
+          "Visit Spotify Student page",
+          "Verify your student status through SheerID", 
+          "Complete payment setup with student pricing",
+          "Start enjoying Premium features immediately"
+        ],
+        benefits: [
+          "Ad-free music streaming",
+          "Offline downloads",
+          "Unlimited skips",
+          "Includes Hulu access"
+        ],
+        expirationDate: "Annual verification required",
+        redemptionUrl: "https://www.spotify.com/us/student/",
+        verificationRequired: true
+      },
+      {
+        name: "Adobe Creative Suite",
+        company: "Adobe",
+        category: "software", 
+        offerType: "discount",
+        discountAmount: "60% OFF",
+        description: "Access all Adobe apps including Photoshop, Illustrator, Premiere Pro, and more with student pricing.",
+        fullDescription: "Complete access to over 20 creative applications including Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, and more. Includes 100GB cloud storage and access to Adobe Fonts.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid student or educator verification",
+          "Must be 13 years or older",
+          "Proof of eligibility required"
+        ],
+        redemptionSteps: [
+          "Visit Adobe Education Store",
+          "Select Creative Cloud plan",
+          "Verify eligibility through Adobe or SheerID",
+          "Complete purchase and download apps"
+        ],
+        benefits: [
+          "20+ creative apps included",
+          "100GB cloud storage",
+          "Adobe Fonts access",
+          "Regular updates and new features"
+        ],
+        expirationDate: "While enrolled/employed",
+        redemptionUrl: "https://www.adobe.com/creativecloud/buy/students.html",
+        verificationRequired: true
+      },
+      {
+        name: "GitHub Pro",
+        company: "GitHub",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free GitHub Pro account with unlimited private repositories, advanced collaboration features, and more.",
+        fullDescription: "Includes unlimited private repositories, GitHub Actions minutes, GitHub Packages storage, advanced tools and insights, and access to the GitHub Student Developer Pack with free access to developer tools.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student email or student ID",
+          "Currently enrolled in a degree or certificate program",
+          "Must be 13 years or older"
+        ],
+        redemptionSteps: [
+          "Apply for GitHub Student Developer Pack",
+          "Provide proof of academic status",
+          "Wait for approval (usually within 7 days)",
+          "Access all included benefits and tools"
+        ],
+        benefits: [
+          "GitHub Pro features for free", 
+          "Student Developer Pack included",
+          "Unlimited private repositories",
+          "Advanced collaboration tools"
+        ],
+        expirationDate: "Valid during studies",
+        redemptionUrl: "https://education.github.com/pack",
+        verificationRequired: true
+      },
+      {
+        name: "Microsoft 365",
+        company: "Microsoft",
+        category: "software",
+        offerType: "free", 
+        discountAmount: "FREE",
+        description: "Free access to Word, Excel, PowerPoint, and 1TB OneDrive storage for students and educators.",
+        fullDescription: "Full access to Microsoft 365 apps including Word, Excel, PowerPoint, OneNote, Microsoft Teams, and 1TB of OneDrive cloud storage. Available for both web and desktop applications.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid school email address",
+          "Institution must be eligible for Education licensing",
+          "Must be currently enrolled/employed"
+        ],
+        redemptionSteps: [
+          "Visit Microsoft Education page",
+          "Enter your school email address",
+          "Verify your institution's eligibility", 
+          "Download and install Office apps"
+        ],
+        benefits: [
+          "Full Microsoft 365 suite",
+          "1TB cloud storage included",
+          "Web and desktop apps",
+          "Collaboration tools included"
+        ],
+        expirationDate: "While enrolled/employed",
+        redemptionUrl: "https://www.microsoft.com/en-us/education/products/office",
+        verificationRequired: true
+      },
+      {
+        name: "Notion Pro",
+        company: "Notion",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free Notion Pro with unlimited file uploads, version history, and advanced collaboration features for students.",
+        fullDescription: "Upgrade to Notion Pro at no cost with unlimited file uploads, version history, advanced permissions, and priority support. Perfect for note-taking, project management, and collaboration.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student email address (.edu domain)",
+          "Must be enrolled in an accredited institution",
+          "One account per student"
+        ],
+        redemptionSteps: [
+          "Sign up for Notion with student email",
+          "Request education discount",
+          "Verify student status if prompted",
+          "Enjoy Pro features for free"
+        ],
+        benefits: [
+          "Unlimited file uploads",
+          "Version history",
+          "Advanced permissions",
+          "Priority support"
+        ],
+        expirationDate: "Valid with .edu email",
+        redemptionUrl: "https://www.notion.so/education",
+        verificationRequired: true
+      }
+    ];
+
+    offers.forEach(offer => {
+      this.createOffer(offer);
+    });
+  }
+
+  async getOffers(): Promise<Offer[]> {
+    return Array.from(this.offers.values()).filter(offer => offer.isActive);
+  }
+
+  async getOffersByCategory(category: string): Promise<Offer[]> {
+    return Array.from(this.offers.values()).filter(
+      offer => offer.isActive && offer.category === category
+    );
+  }
+
+  async getOffersByRole(role: string): Promise<Offer[]> {
+    return Array.from(this.offers.values()).filter(
+      offer => offer.isActive && offer.eligibleRoles.includes(role.toLowerCase())
+    );
+  }
+
+  async getOffersBySearch(query: string): Promise<Offer[]> {
+    const searchLower = query.toLowerCase();
+    return Array.from(this.offers.values()).filter(offer => 
+      offer.isActive && (
+        offer.name.toLowerCase().includes(searchLower) ||
+        offer.company.toLowerCase().includes(searchLower) ||
+        offer.description.toLowerCase().includes(searchLower)
+      )
+    );
+  }
+
+  async getOffersByFilters(filters: {
+    category?: string;
+    role?: string; 
+    offerType?: string;
+    search?: string;
+  }): Promise<Offer[]> {
+    let offers = Array.from(this.offers.values()).filter(offer => offer.isActive);
+
+    if (filters.category) {
+      offers = offers.filter(offer => offer.category === filters.category);
+    }
+
+    if (filters.role) {
+      offers = offers.filter(offer => 
+        offer.eligibleRoles.includes(filters.role!.toLowerCase())
+      );
+    }
+
+    if (filters.offerType) {
+      offers = offers.filter(offer => offer.offerType === filters.offerType);
+    }
+
+    if (filters.search) {
+      const searchLower = filters.search.toLowerCase();
+      offers = offers.filter(offer => 
+        offer.name.toLowerCase().includes(searchLower) ||
+        offer.company.toLowerCase().includes(searchLower) ||
+        offer.description.toLowerCase().includes(searchLower)
+      );
+    }
+
+    return offers;
+  }
+
+  async getOfferById(id: string): Promise<Offer | undefined> {
+    return this.offers.get(id);
+  }
+
+  async createOffer(insertOffer: InsertOffer): Promise<Offer> {
+    const id = randomUUID();
+    const offer: Offer = {
+      ...insertOffer,
+      id,
+      createdAt: new Date(),
+      isActive: insertOffer.isActive ?? true
+    };
+    this.offers.set(id, offer);
+    return offer;
+  }
+
+  async getCategories(): Promise<Category[]> {
+    return Array.from(this.categories.values());
+  }
+
+  async getCategoryById(id: string): Promise<Category | undefined> {
+    return this.categories.get(id);
+  }
+
+  async createCategory(insertCategory: InsertCategory): Promise<Category> {
+    const category: Category = {
+      ...insertCategory,
+      id: insertCategory.id!,
+      offerCount: insertCategory.offerCount ?? 0
+    };
+    this.categories.set(category.id, category);
+    return category;
+  }
+
+  async getUserRoles(): Promise<UserRole[]> {
+    return Array.from(this.userRoles.values());
+  }
+
+  async getUserRoleById(id: string): Promise<UserRole | undefined> {
+    return this.userRoles.get(id);
+  }
+
+  async createUserRole(insertRole: InsertUserRole): Promise<UserRole> {
+    const id = insertRole.name.toLowerCase().replace(/[^a-z0-9]/g, '-');
+    const role: UserRole = {
+      ...insertRole,
+      id
+    };
+    this.userRoles.set(id, role);
+    return role;
+  }
+
+  async getStats(role?: string): Promise<{
+    totalOffers: number;
+    freeOffers: number;
+    newOffers: number; 
+    expiringSoon: number;
+  }> {
+    let offers = Array.from(this.offers.values()).filter(offer => offer.isActive);
+    
+    if (role) {
+      offers = offers.filter(offer => 
+        offer.eligibleRoles.includes(role.toLowerCase())
+      );
+    }
+
+    const totalOffers = offers.length;
+    const freeOffers = offers.filter(offer => offer.offerType === 'free').length;
+    
+    // New offers (created in last 7 days)
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    const newOffers = offers.filter(offer => 
+      offer.createdAt && offer.createdAt > weekAgo
+    ).length;
+
+    // Simulate expiring soon offers
+    const expiringSoon = Math.floor(totalOffers * 0.1); // ~10% expiring soon
+
+    return {
+      totalOffers,
+      freeOffers,
+      newOffers,
+      expiringSoon
+    };
+  }
+}
+
+export const storage = new MemStorage();

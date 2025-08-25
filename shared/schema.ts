@@ -1,0 +1,61 @@
+import { sql } from "drizzle-orm";
+import { pgTable, text, varchar, boolean, integer, timestamp } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const offers = pgTable("offers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  company: text("company").notNull(),
+  category: text("category").notNull(), // software, education, entertainment, fitness, retail, food
+  offerType: text("offer_type").notNull(), // free, discount, trial
+  discountAmount: text("discount_amount"), // e.g., "50% OFF", "FREE", "$19.99/month"
+  description: text("description").notNull(),
+  fullDescription: text("full_description"),
+  eligibleRoles: text("eligible_roles").array().notNull(), // student, teacher, healthcare, fitness
+  requirements: text("requirements").array().notNull(),
+  redemptionSteps: text("redemption_steps").array().notNull(),
+  benefits: text("benefits").array().notNull(),
+  expirationDate: text("expiration_date"),
+  isActive: boolean("is_active").default(true),
+  companyLogo: text("company_logo"), // URL or identifier
+  redemptionUrl: text("redemption_url"),
+  verificationRequired: boolean("verification_required").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const categories = pgTable("categories", {
+  id: varchar("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description"),
+  imageUrl: text("image_url"),
+  offerCount: integer("offer_count").default(0),
+});
+
+export const userRoles = pgTable("user_roles", {
+  id: varchar("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  icon: text("icon"), // icon identifier
+  colorClass: text("color_class"), // CSS class for styling
+});
+
+export const insertOfferSchema = createInsertSchema(offers).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertCategorySchema = createInsertSchema(categories).omit({
+  id: true,
+});
+
+export const insertUserRoleSchema = createInsertSchema(userRoles).omit({
+  id: true,
+});
+
+export type InsertOffer = z.infer<typeof insertOfferSchema>;
+export type Offer = typeof offers.$inferSelect;
+export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type Category = typeof categories.$inferSelect;
+export type InsertUserRole = z.infer<typeof insertUserRoleSchema>;
+export type UserRole = typeof userRoles.$inferSelect;
