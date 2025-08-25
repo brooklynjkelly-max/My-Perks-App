@@ -1,6 +1,6 @@
 # Overview
 
-StudentPerks is a web application that helps students, teachers, healthcare workers, and other professionals discover and redeem exclusive offers and discounts. The platform categorizes offers by type (software, education, entertainment, fitness, retail, food) and provides role-based filtering to show relevant deals to each user group.
+MyPerks is a web application that helps students, teachers, healthcare workers, and other professionals discover and redeem exclusive offers and discounts. The platform categorizes offers by type (software, education, entertainment, fitness, retail, food) and provides role-based filtering to show relevant deals to each user group.
 
 # User Preferences
 

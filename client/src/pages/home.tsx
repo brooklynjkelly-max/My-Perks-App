@@ -211,7 +211,7 @@ export default function Home() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900">StudentPerks</h3>
+                <h3 className="text-xl font-bold text-slate-900">MyPerks</h3>
               </div>
               <p className="text-slate-600 mb-4">Discover exclusive discounts and free offers available to students, teachers, and professionals. Save money on the tools and services you need.</p>
             </div>
@@ -240,7 +240,7 @@ export default function Home() {
           </div>
           
           <div className="border-t border-slate-200 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-sm text-slate-600">© 2024 StudentPerks. All rights reserved.</p>
+            <p className="text-sm text-slate-600">© 2024 MyPerks. All rights reserved.</p>
             <p className="text-sm text-slate-600 mt-2 md:mt-0">
               Made with ❤️ for students and educators
             </p>
