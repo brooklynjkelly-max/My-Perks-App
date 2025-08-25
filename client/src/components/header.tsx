@@ -4,10 +4,11 @@ import { RoleSelectionModal } from "./role-selection-modal";
 interface HeaderProps {
   selectedRole?: string;
   selectedSchool?: string;
-  onRoleChange: (role: string, school?: string) => void;
+  selectedSpecificRole?: string;
+  onRoleChange: (role: string, school?: string, specificRole?: string) => void;
 }
 
-export function Header({ selectedRole, selectedSchool, onRoleChange }: HeaderProps) {
+export function Header({ selectedRole, selectedSchool, selectedSpecificRole, onRoleChange }: HeaderProps) {
   const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
 
   const handleToggleProfile = () => {
@@ -32,7 +33,7 @@ export function Header({ selectedRole, selectedSchool, onRoleChange }: HeaderPro
               {selectedRole && (
                 <div className="flex items-center space-x-2">
                   <span className="px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
-                    {selectedRole}
+                    {selectedSpecificRole ? selectedSpecificRole.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase()) : selectedRole}
                   </span>
                   {selectedSchool && (
                     <span className="px-3 py-1 bg-secondary/10 text-secondary text-sm font-medium rounded-full">
@@ -58,8 +59,8 @@ export function Header({ selectedRole, selectedSchool, onRoleChange }: HeaderPro
       <RoleSelectionModal 
         isOpen={isRoleModalOpen}
         onClose={() => setIsRoleModalOpen(false)}
-        onRoleSelect={(role: string, school?: string) => {
-          onRoleChange(role, school);
+        onRoleSelect={(role: string, school?: string, specificRole?: string) => {
+          onRoleChange(role, school, specificRole);
           setIsRoleModalOpen(false);
         }}
       />

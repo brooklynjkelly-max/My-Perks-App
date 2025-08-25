@@ -442,6 +442,193 @@ export class MemStorage implements IStorage {
         verificationRequired: true,
         isSchoolSpecific: true,
         eligibleSchools: ["Texas Christian University", "TCU"]
+      },
+      // Healthcare-specific offers
+      {
+        name: "Medscape Premium Subscription",
+        company: "Medscape",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free premium access to medical references, drug information, and continuing education for healthcare professionals.",
+        fullDescription: "Get complimentary access to Medscape's premium features including advanced drug interaction checker, medical calculators, clinical decision support tools, and CME courses.",
+        eligibleRoles: ["healthcare worker"],
+        requirements: [
+          "Valid medical license or healthcare certification",
+          "Professional healthcare email address",
+          "Verification of credentials"
+        ],
+        redemptionSteps: [
+          "Visit Medscape and click 'Sign Up for Professionals'",
+          "Enter your professional credentials and license information",
+          "Verify your professional status",
+          "Access premium features immediately"
+        ],
+        benefits: [
+          "Advanced drug interaction checker",
+          "Medical calculators and tools",
+          "Free CME courses",
+          "Clinical decision support"
+        ],
+        expirationDate: "Valid with active license",
+        redemptionUrl: "https://www.medscape.com/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Scrubs & Beyond Healthcare Discount",
+        company: "Scrubs & Beyond",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "20% OFF",
+        description: "Exclusive discount on medical scrubs, shoes, and healthcare accessories for verified healthcare workers.",
+        fullDescription: "Save 20% on all scrubs, medical footwear, stethoscopes, and other essential healthcare gear. Free shipping on orders over $75.",
+        eligibleRoles: ["healthcare worker"],
+        requirements: [
+          "Valid healthcare worker ID or badge",
+          "Professional email verification",
+          "Current employment in healthcare"
+        ],
+        redemptionSteps: [
+          "Visit Scrubs & Beyond website",
+          "Create account with healthcare verification",
+          "Upload proof of healthcare employment",
+          "Apply discount code at checkout"
+        ],
+        benefits: [
+          "20% off all medical apparel",
+          "Free shipping over $75",
+          "Exclusive healthcare collections",
+          "Priority customer support"
+        ],
+        expirationDate: "Valid with current employment",
+        redemptionUrl: "https://www.scrubsandbeyond.com/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "MyFitnessPal Premium for Trainers",
+        company: "MyFitnessPal",
+        category: "fitness",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "Special pricing on MyFitnessPal Premium for certified personal trainers and fitness instructors.",
+        fullDescription: "Access advanced nutrition tracking, custom meal plans, and client management tools at a discounted rate for fitness professionals.",
+        eligibleRoles: ["fitness instructor"],
+        requirements: [
+          "Valid personal training certification",
+          "Current fitness professional status",
+          "Professional fitness industry email"
+        ],
+        redemptionSteps: [
+          "Visit MyFitnessPal Professional page",
+          "Upload your certification documents",
+          "Verify your professional status",
+          "Apply discount to Premium subscription"
+        ],
+        benefits: [
+          "Advanced nutrition analysis",
+          "Custom meal planning tools",
+          "Client progress tracking",
+          "Professional reporting features"
+        ],
+        expirationDate: "Valid with current certification",
+        redemptionUrl: "https://www.myfitnesspal.com/professional",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Lululemon Sweat Collective",
+        company: "Lululemon",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "25% OFF",
+        description: "Exclusive discount program for yoga instructors, personal trainers, and fitness professionals.",
+        fullDescription: "Join the Sweat Collective for 25% off Lululemon gear, early access to new products, and exclusive fitness professional events.",
+        eligibleRoles: ["fitness instructor"],
+        requirements: [
+          "Valid fitness instructor certification",
+          "Minimum 10 classes taught per month",
+          "Professional fitness facility affiliation"
+        ],
+        redemptionSteps: [
+          "Apply for Sweat Collective membership online",
+          "Upload proof of fitness instructor certification",
+          "Provide class schedule or facility verification",
+          "Receive approval and start shopping with discount"
+        ],
+        benefits: [
+          "25% off all Lululemon products",
+          "Early access to new releases",
+          "Exclusive fitness professional events",
+          "Free hemming services"
+        ],
+        expirationDate: "Valid with active instructor status",
+        redemptionUrl: "https://info.lululemon.com/sweat-collective",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "CEU.com Continuing Education",
+        company: "CEU.com",
+        category: "education",
+        offerType: "discount",
+        discountAmount: "30% OFF",
+        description: "Discounted continuing education courses for nurses, therapists, and other healthcare professionals.",
+        fullDescription: "Access hundreds of accredited continuing education courses at a reduced rate. Courses are available 24/7 and accepted nationwide.",
+        eligibleRoles: ["healthcare worker"],
+        requirements: [
+          "Valid healthcare license",
+          "Professional email address",
+          "Continuing education requirements"
+        ],
+        redemptionSteps: [
+          "Create account on CEU.com with professional credentials",
+          "Browse available courses for your profession",
+          "Apply healthcare professional discount at checkout",
+          "Complete courses and receive certificates"
+        ],
+        benefits: [
+          "30% off all continuing education courses",
+          "24/7 course access",
+          "Instant certificate printing",
+          "Nationwide accreditation"
+        ],
+        expirationDate: "Valid with active license",
+        redemptionUrl: "https://www.ceu.com/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "NASM Fitness Professional Resources",
+        company: "NASM",
+        category: "education",
+        offerType: "discount",
+        discountAmount: "15% OFF",
+        description: "Continuing education and specialty certification discounts for certified fitness professionals.",
+        fullDescription: "Access discounted rates on specialty certifications, continuing education courses, and professional development resources from NASM.",
+        eligibleRoles: ["fitness instructor"],
+        requirements: [
+          "Current NASM certification or other recognized fitness certification",
+          "Professional fitness industry email",
+          "Active certification status"
+        ],
+        redemptionSteps: [
+          "Log into NASM website with your certification credentials",
+          "Browse specialty certifications and courses",
+          "Apply professional discount during checkout",
+          "Access materials immediately after purchase"
+        ],
+        benefits: [
+          "15% off specialty certifications",
+          "Discounted continuing education",
+          "Professional development resources",
+          "Career advancement tools"
+        ],
+        expirationDate: "Valid with active certification",
+        redemptionUrl: "https://www.nasm.org/",
+        verificationRequired: true,
+        isSchoolSpecific: false
       }
     ];
 

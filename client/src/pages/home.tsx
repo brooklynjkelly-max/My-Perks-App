@@ -11,6 +11,7 @@ import type { Offer } from "@shared/schema";
 export default function Home() {
   const [selectedRole, setSelectedRole] = useState<string>("");
   const [selectedSchool, setSelectedSchool] = useState<string>("");
+  const [selectedSpecificRole, setSelectedSpecificRole] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
@@ -62,9 +63,10 @@ export default function Home() {
     setSelectedCategory(categoryId);
   };
 
-  const handleRoleChange = (role: string, school?: string) => {
+  const handleRoleChange = (role: string, school?: string, specificRole?: string) => {
     setSelectedRole(role);
     setSelectedSchool(school || "");
+    setSelectedSpecificRole(specificRole || "");
   };
 
   const sortedOffers = offers ? [...offers].sort((a, b) => {
@@ -87,6 +89,7 @@ export default function Home() {
       <Header 
         selectedRole={selectedRole}
         selectedSchool={selectedSchool}
+        selectedSpecificRole={selectedSpecificRole}
         onRoleChange={handleRoleChange}
       />
 
@@ -252,8 +255,8 @@ export default function Home() {
       <RoleSelectionModal 
         isOpen={isRoleModalOpen}
         onClose={() => setIsRoleModalOpen(false)}
-        onRoleSelect={(role: string, school?: string) => {
-          handleRoleChange(role, school);
+        onRoleSelect={(role: string, school?: string, specificRole?: string) => {
+          handleRoleChange(role, school, specificRole);
           setIsRoleModalOpen(false);
         }}
       />

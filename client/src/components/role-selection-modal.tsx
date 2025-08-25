@@ -5,13 +5,14 @@ import type { UserRole } from "@shared/schema";
 interface RoleSelectionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onRoleSelect: (role: string, school?: string) => void;
+  onRoleSelect: (role: string, school?: string, specificRole?: string) => void;
 }
 
 export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelectionModalProps) {
   const [selectedRole, setSelectedRole] = useState<string>("");
   const [schoolName, setSchoolName] = useState<string>("");
-  const [step, setStep] = useState<1 | 2>(1);
+  const [specificRole, setSpecificRole] = useState<string>("");
+  const [step, setStep] = useState<1 | 2 | 3>(1);
 
   const { data: roles, isLoading } = useQuery<UserRole[]>({
     queryKey: ["/api/roles"],
@@ -21,31 +22,84 @@ export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelect
     return role.toLowerCase().includes('student') || role.toLowerCase().includes('teacher');
   };
 
+  const requiresSpecificRole = (role: string) => {
+    return role.toLowerCase().includes('healthcare') || role.toLowerCase().includes('fitness');
+  };
+
+  const getSpecificRoleOptions = (role: string) => {
+    if (role.toLowerCase().includes('healthcare')) {
+      return [
+        { value: 'doctor', label: 'Doctor/Physician' },
+        { value: 'nurse', label: 'Nurse (RN/LPN)' },
+        { value: 'medical-assistant', label: 'Medical Assistant' },
+        { value: 'therapist', label: 'Physical/Occupational Therapist' },
+        { value: 'pharmacist', label: 'Pharmacist' },
+        { value: 'technician', label: 'Medical Technician' },
+        { value: 'other-healthcare', label: 'Other Healthcare Professional' }
+      ];
+    } else if (role.toLowerCase().includes('fitness')) {
+      return [
+        { value: 'personal-trainer', label: 'Personal Trainer' },
+        { value: 'yoga-instructor', label: 'Yoga Instructor' },
+        { value: 'group-fitness', label: 'Group Fitness Instructor' },
+        { value: 'pilates-instructor', label: 'Pilates Instructor' },
+        { value: 'nutrition-coach', label: 'Nutrition Coach' },
+        { value: 'gym-manager', label: 'Gym/Studio Manager' },
+        { value: 'other-fitness', label: 'Other Fitness Professional' }
+      ];
+    }
+    return [];
+  };
+
   const handleRoleSelection = (role: string) => {
     setSelectedRole(role);
-    if (requiresSchool(role)) {
+    if (requiresSpecificRole(role)) {
       setStep(2);
+    } else if (requiresSchool(role)) {
+      setStep(3);
     } else {
       onRoleSelect(role);
       resetModal();
     }
   };
 
+  const handleSpecificRoleSelection = () => {
+    if (requiresSchool(selectedRole)) {
+      setStep(3);
+    } else {
+      onRoleSelect(selectedRole, undefined, specificRole);
+      resetModal();
+    }
+  };
+
   const handleComplete = () => {
-    onRoleSelect(selectedRole, schoolName);
+    onRoleSelect(selectedRole, schoolName, specificRole);
     resetModal();
   };
 
   const resetModal = () => {
     setSelectedRole("");
     setSchoolName("");
+    setSpecificRole("");
     setStep(1);
   };
 
   const handleBack = () => {
-    setStep(1);
-    setSelectedRole("");
-    setSchoolName("");
+    if (step === 3) {
+      if (requiresSpecificRole(selectedRole)) {
+        setStep(2);
+        setSchoolName("");
+      } else {
+        setStep(1);
+        setSelectedRole("");
+        setSchoolName("");
+        setSpecificRole("");
+      }
+    } else if (step === 2) {
+      setStep(1);
+      setSelectedRole("");
+      setSpecificRole("");
+    }
   };
 
   if (!isOpen) return null;
@@ -104,6 +158,25 @@ export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelect
             <h2 className="text-2xl font-bold text-slate-900 mb-4 text-center">What describes you best?</h2>
             <p className="text-slate-600 text-center mb-6">Select your role to see personalized offers and discounts</p>
           </>
+        ) : step === 2 && requiresSpecificRole(selectedRole) ? (
+          <>
+            <div className="flex items-center mb-4">
+              <button onClick={handleBack} className="text-slate-600 hover:text-slate-800 mr-3">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <h2 className="text-2xl font-bold text-slate-900 text-center flex-1">
+                {selectedRole.toLowerCase().includes('healthcare') ? 'Healthcare Specialty' : 'Fitness Specialty'}
+              </h2>
+            </div>
+            <p className="text-slate-600 text-center mb-6">
+              {selectedRole.toLowerCase().includes('healthcare') 
+                ? 'What type of healthcare professional are you?'
+                : 'What type of fitness professional are you?'
+              }
+            </p>
+          </>
         ) : (
           <>
             <div className="flex items-center mb-4">
@@ -155,6 +228,50 @@ export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelect
               ))}
             </div>
           )
+        ) : step === 2 && requiresSpecificRole(selectedRole) ? (
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Select Your Specialty
+              </label>
+              <select
+                value={specificRole}
+                onChange={(e) => setSpecificRole(e.target.value)}
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                data-testid="select-specific-role"
+              >
+                <option value="">Choose your specialty...</option>
+                {getSpecificRoleOptions(selectedRole).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="text-xs text-slate-500">
+              This helps us show you offers specifically relevant to your field.
+            </div>
+            <div className="flex space-x-3">
+              <button
+                onClick={handleSpecificRoleSelection}
+                disabled={!specificRole}
+                className="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                data-testid="button-continue-specific-role"
+              >
+                Continue
+              </button>
+              <button
+                onClick={() => {
+                  onRoleSelect(selectedRole);
+                  resetModal();
+                }}
+                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                data-testid="button-skip-specific-role"
+              >
+                Skip
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="space-y-4">
             <div>
@@ -184,7 +301,7 @@ export function RoleSelectionModal({ isOpen, onClose, onRoleSelect }: RoleSelect
               </button>
               <button
                 onClick={() => {
-                  onRoleSelect(selectedRole);
+                  onRoleSelect(selectedRole, undefined, specificRole);
                   resetModal();
                 }}
                 className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
