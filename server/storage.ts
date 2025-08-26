@@ -88,42 +88,42 @@ export class MemStorage implements IStorage {
         name: "Software",
         description: "Development tools and software applications",
         imageUrl: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
-        offerCount: 42
+        offerCount: 11
       },
       {
         id: "education", 
         name: "Education",
         description: "Learning platforms and educational resources",
         imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
-        offerCount: 28
+        offerCount: 5
       },
       {
         id: "entertainment",
         name: "Entertainment", 
         description: "Streaming services and entertainment platforms",
         imageUrl: "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
-        offerCount: 19
+        offerCount: 5
       },
       {
         id: "fitness",
         name: "Fitness",
         description: "Health and fitness applications", 
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
-        offerCount: 15
+        offerCount: 5
       },
       {
         id: "retail",
         name: "Retail",
         description: "Shopping and retail discounts",
         imageUrl: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120", 
-        offerCount: 23
+        offerCount: 6
       },
       {
         id: "food",
         name: "Food",
         description: "Food delivery and dining offers",
         imageUrl: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=120",
-        offerCount: 11
+        offerCount: 4
       }
     ];
 
@@ -443,6 +443,508 @@ export class MemStorage implements IStorage {
         isSchoolSpecific: true,
         eligibleSchools: ["Texas Christian University", "TCU"]
       },
+      // Software category real offers
+      {
+        name: "JetBrains IDEs",
+        company: "JetBrains",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free access to all JetBrains IDEs including IntelliJ IDEA, PyCharm, WebStorm, and more for students.",
+        fullDescription: "Complete access to the entire JetBrains suite including IntelliJ IDEA Ultimate, PyCharm Professional, WebStorm, PhpStorm, RubyMine, CLion, DataGrip, and more.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid student or faculty email address",
+          "Currently enrolled in or employed by an educational institution",
+          "Annual renewal required"
+        ],
+        redemptionSteps: [
+          "Visit JetBrains Education page",
+          "Apply with your academic email address",
+          "Upload documents if verification is needed",
+          "Download and activate your free license"
+        ],
+        benefits: [
+          "All JetBrains IDEs included",
+          "Regular updates and new features",
+          "Premium debugging and profiling tools",
+          "Advanced code analysis"
+        ],
+        expirationDate: "Valid during studies/employment",
+        redemptionUrl: "https://www.jetbrains.com/student/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Figma Education",
+        company: "Figma",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free Figma Professional plan for students and educators with unlimited projects and version history.",
+        fullDescription: "Access to Figma Professional features including unlimited projects, unlimited version history, team libraries, advanced prototyping, and collaboration tools.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid educational email address",
+          "Currently enrolled or employed at educational institution",
+          "Verification through academic email required"
+        ],
+        redemptionSteps: [
+          "Sign up for Figma with your academic email",
+          "Request education verification",
+          "Provide additional documentation if needed",
+          "Upgrade to Professional plan for free"
+        ],
+        benefits: [
+          "Unlimited projects and files",
+          "Unlimited version history",
+          "Team libraries and components",
+          "Advanced prototyping features"
+        ],
+        expirationDate: "Valid during academic status",
+        redemptionUrl: "https://www.figma.com/education/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Notion Pro",
+        company: "Notion",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free Notion Pro plan for students and educators with unlimited blocks and file uploads.",
+        fullDescription: "Access to Notion Pro features including unlimited blocks, unlimited file uploads, version history, and advanced permissions for team collaboration.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid student or educator email",
+          "Currently enrolled or employed at educational institution",
+          "Email verification required"
+        ],
+        redemptionSteps: [
+          "Sign up for Notion with academic email",
+          "Apply for education discount",
+          "Verify your academic status",
+          "Enjoy unlimited Pro features"
+        ],
+        benefits: [
+          "Unlimited blocks and pages",
+          "Unlimited file uploads",
+          "Version history",
+          "Guest permissions"
+        ],
+        expirationDate: "Valid during studies",
+        redemptionUrl: "https://www.notion.so/students",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Education category real offers
+      {
+        name: "Coursera Plus",
+        company: "Coursera",
+        category: "education",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "50% off Coursera Plus subscription with access to 7,000+ courses from top universities.",
+        fullDescription: "Access to over 7,000 courses, professional certificates, and specializations from universities like Stanford, Yale, and companies like Google, IBM, and Facebook.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student status verification",
+          "Currently enrolled in degree program",
+          "Student ID or transcript required"
+        ],
+        redemptionSteps: [
+          "Visit Coursera for Students page",
+          "Verify your student status",
+          "Apply student discount at checkout",
+          "Start learning immediately"
+        ],
+        benefits: [
+          "7,000+ courses included",
+          "University certificates",
+          "Professional certificates",
+          "Unlimited course access"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://www.coursera.org/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "MasterClass Student Discount",
+        company: "MasterClass",
+        category: "education",
+        offerType: "discount",
+        discountAmount: "40% OFF",
+        description: "40% off MasterClass All-Access Pass for students. Learn from world-renowned experts.",
+        fullDescription: "Access to 180+ classes taught by masters like Gordon Ramsay, Neil deGrasse Tyson, Serena Williams, and more. Includes workbooks and community access.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student email verification",
+          "Currently enrolled in educational institution",
+          "Student ID may be required"
+        ],
+        redemptionSteps: [
+          "Visit MasterClass student page",
+          "Verify student status with SheerID",
+          "Apply discount to annual subscription",
+          "Access all classes immediately"
+        ],
+        benefits: [
+          "180+ expert-taught classes",
+          "Downloadable workbooks",
+          "Community access",
+          "New classes added monthly"
+        ],
+        expirationDate: "Valid with student status",
+        redemptionUrl: "https://www.masterclass.com/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Entertainment category real offers
+      {
+        name: "Amazon Prime Student",
+        company: "Amazon",
+        category: "entertainment",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "Amazon Prime for students at half price with free shipping, Prime Video, and exclusive deals.",
+        fullDescription: "All Amazon Prime benefits at student pricing including free two-day shipping, Prime Video, Prime Music, exclusive student deals, and more.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid .edu email address",
+          "Currently enrolled in college or university",
+          "Annual verification required"
+        ],
+        redemptionSteps: [
+          "Visit Amazon Prime Student page",
+          "Sign up with your .edu email",
+          "Verify your student status",
+          "Start your 6-month free trial"
+        ],
+        benefits: [
+          "Free two-day shipping",
+          "Prime Video streaming",
+          "Prime Music access",
+          "Exclusive student deals"
+        ],
+        expirationDate: "Up to 4 years or graduation",
+        redemptionUrl: "https://www.amazon.com/prime/student",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "YouTube Premium Student",
+        company: "YouTube",
+        category: "entertainment",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "YouTube Premium for students with ad-free videos, background play, and YouTube Music included.",
+        fullDescription: "Enjoy ad-free YouTube, background play, offline downloads, and full access to YouTube Music with student pricing.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student status verification",
+          "Currently enrolled in eligible institution",
+          "Annual verification through SheerID"
+        ],
+        redemptionSteps: [
+          "Visit YouTube Premium Student page",
+          "Verify student status with SheerID",
+          "Complete subscription setup",
+          "Enjoy ad-free YouTube experience"
+        ],
+        benefits: [
+          "Ad-free YouTube videos",
+          "Background play",
+          "Offline downloads",
+          "YouTube Music Premium included"
+        ],
+        expirationDate: "Annual verification required",
+        redemptionUrl: "https://www.youtube.com/premium/student",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Hulu Student Plan",
+        company: "Hulu",
+        category: "entertainment",
+        offerType: "discount",
+        discountAmount: "75% OFF",
+        description: "Hulu streaming for students at just $1.99/month. Watch thousands of shows and movies.",
+        fullDescription: "Access to Hulu's streaming library with thousands of TV shows, movies, and Hulu Originals at a heavily discounted student rate.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student email verification",
+          "Currently enrolled in US college or university",
+          "Annual verification required"
+        ],
+        redemptionSteps: [
+          "Visit Hulu Student page",
+          "Verify student status",
+          "Set up payment method",
+          "Start streaming immediately"
+        ],
+        benefits: [
+          "Thousands of shows and movies",
+          "Hulu Originals included",
+          "Stream on multiple devices",
+          "New content added regularly"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://www.hulu.com/student",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Fitness category real offers
+      {
+        name: "Planet Fitness Student Discount",
+        company: "Planet Fitness",
+        category: "fitness",
+        offerType: "discount",
+        discountAmount: "$1 DOWN",
+        description: "$1 down payment for students on Planet Fitness Classic membership. Access to all basic amenities.",
+        fullDescription: "Access to home club facilities, unlimited fitness training, free wifi, and a Judgement Free Zone environment for just $1 down.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student ID",
+          "Currently enrolled in educational institution",
+          "Must be 18+ or have parent permission"
+        ],
+        redemptionSteps: [
+          "Visit participating Planet Fitness location",
+          "Show valid student ID",
+          "Sign up for Classic membership",
+          "Pay $1 down payment and start working out"
+        ],
+        benefits: [
+          "Access to home club",
+          "Unlimited fitness training",
+          "Free wifi",
+          "Judgement Free Zone"
+        ],
+        expirationDate: "Valid with student ID",
+        redemptionUrl: "https://www.planetfitness.com/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Nike Student Discount",
+        company: "Nike",
+        category: "fitness",
+        offerType: "discount",
+        discountAmount: "10% OFF",
+        description: "10% student discount on Nike footwear, apparel, and accessories through UNiDAYS verification.",
+        fullDescription: "Exclusive student discount on the latest Nike products including shoes, clothing, and athletic accessories with free shipping on orders over $50.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student status verification",
+          "UNiDAYS account required",
+          "Currently enrolled in educational institution"
+        ],
+        redemptionSteps: [
+          "Sign up for UNiDAYS student account",
+          "Verify your student status",
+          "Browse Nike products online",
+          "Apply student discount at checkout"
+        ],
+        benefits: [
+          "10% off all Nike products",
+          "Free shipping over $50",
+          "Access to exclusive releases",
+          "Early access to sales"
+        ],
+        expirationDate: "Valid with student status",
+        redemptionUrl: "https://www.nike.com/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Retail category real offers
+      {
+        name: "ASOS Student Discount",
+        company: "ASOS",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "10% OFF",
+        description: "10% student discount on ASOS fashion and accessories with UNiDAYS verification.",
+        fullDescription: "Get 10% off the latest fashion trends including clothing, shoes, accessories, and beauty products from ASOS and over 850 brands.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student verification through UNiDAYS",
+          "Currently enrolled in educational institution",
+          "Student status verification required"
+        ],
+        redemptionSteps: [
+          "Register with UNiDAYS student platform",
+          "Verify your student status",
+          "Shop ASOS online",
+          "Apply discount code at checkout"
+        ],
+        benefits: [
+          "10% off entire order",
+          "Access to over 850 brands",
+          "Free shipping on orders over $35",
+          "Exclusive student promotions"
+        ],
+        expirationDate: "Valid with student status",
+        redemptionUrl: "https://www.asos.com/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Apple Education Pricing",
+        company: "Apple",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "UP TO $200 OFF",
+        description: "Special education pricing on Mac, iPad, and AppleCare for students, teachers, and staff.",
+        fullDescription: "Save on Mac computers, iPad models, and AppleCare protection plans. Also includes discounts on accessories and software.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Currently enrolled student or employed educator",
+          "Verification of academic status",
+          "Valid photo ID may be required"
+        ],
+        redemptionSteps: [
+          "Visit Apple Education Store",
+          "Browse eligible products",
+          "Verify your academic status during checkout",
+          "Complete purchase with education pricing"
+        ],
+        benefits: [
+          "Up to $200 off Mac computers",
+          "Discounts on iPad models",
+          "Reduced AppleCare pricing",
+          "Exclusive education bundles"
+        ],
+        expirationDate: "Valid with academic status",
+        redemptionUrl: "https://www.apple.com/us-hed/shop",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Adobe Student Discount",
+        company: "Adobe",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "60% OFF",
+        description: "60% discount on Creative Cloud All Apps plan for students and teachers.",
+        fullDescription: "Access to all Creative Cloud applications including Photoshop, Illustrator, Premiere Pro, After Effects, and more at student pricing.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid student or teacher verification",
+          "Currently enrolled or employed at educational institution",
+          "Must be 13 years or older"
+        ],
+        redemptionSteps: [
+          "Visit Adobe Education Store",
+          "Select Creative Cloud All Apps plan",
+          "Verify your educational status",
+          "Complete purchase and download apps"
+        ],
+        benefits: [
+          "20+ creative applications",
+          "100GB cloud storage",
+          "Adobe Fonts access",
+          "Premium support"
+        ],
+        expirationDate: "Valid during academic status",
+        redemptionUrl: "https://www.adobe.com/creativecloud/buy/students.html",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Food category real offers
+      {
+        name: "DoorDash Student Discount",
+        company: "DoorDash",
+        category: "food",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "50% off DoorDash DashPass subscription for students with free delivery and exclusive offers.",
+        fullDescription: "DashPass membership at half price including $0 delivery fees, reduced service fees, and exclusive offers from participating restaurants.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student verification through SheerID",
+          "Currently enrolled in degree-granting institution",
+          "Annual verification required"
+        ],
+        redemptionSteps: [
+          "Download DoorDash app or visit website",
+          "Sign up for DashPass student plan",
+          "Verify student status through SheerID",
+          "Start ordering with student benefits"
+        ],
+        benefits: [
+          "$0 delivery fees",
+          "Reduced service fees",
+          "Exclusive member offers",
+          "Priority customer support"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://www.doordash.com/student/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Uber Eats Student Discount",
+        company: "Uber Eats",
+        category: "food",
+        offerType: "discount",
+        discountAmount: "25% OFF",
+        description: "25% off Uber Eats orders for students plus special promotions and deals.",
+        fullDescription: "Student discount on food delivery orders from thousands of restaurants with additional promotional offers throughout the year.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student email verification",
+          "Currently enrolled in college or university",
+          "Student verification required"
+        ],
+        redemptionSteps: [
+          "Download Uber Eats app",
+          "Create account with student email",
+          "Verify student status",
+          "Apply discount to orders"
+        ],
+        benefits: [
+          "25% off eligible orders",
+          "Special student promotions",
+          "Access to exclusive deals",
+          "Free delivery promotions"
+        ],
+        expirationDate: "Valid with student status",
+        redemptionUrl: "https://www.ubereats.com/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Domino's Student Discount",
+        company: "Domino's",
+        category: "food",
+        offerType: "discount",
+        discountAmount: "20% OFF",
+        description: "20% student discount on online orders at participating Domino's locations.",
+        fullDescription: "Save 20% on pizza, sides, desserts, and drinks when ordering online with valid student verification at participating locations.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student ID or verification",
+          "Currently enrolled in educational institution",
+          "Online ordering required for discount"
+        ],
+        redemptionSteps: [
+          "Visit Domino's website or app",
+          "Create account and verify student status",
+          "Browse menu and add items to cart",
+          "Apply student discount code at checkout"
+        ],
+        benefits: [
+          "20% off entire order",
+          "Valid on all menu items",
+          "Online ordering convenience",
+          "Participating locations nationwide"
+        ],
+        expirationDate: "Valid with student status",
+        redemptionUrl: "https://www.dominos.com/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
       // Healthcare-specific offers
       {
         name: "Medscape Premium Subscription",
@@ -627,6 +1129,134 @@ export class MemStorage implements IStorage {
         ],
         expirationDate: "Valid with active certification",
         redemptionUrl: "https://www.nasm.org/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Additional software offers
+      {
+        name: "Autodesk Education",
+        company: "Autodesk",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free 3-year access to Autodesk software including AutoCAD, Maya, 3ds Max, and Fusion 360.",
+        fullDescription: "Complete access to professional Autodesk software suite for design, engineering, and entertainment including AutoCAD, Inventor, Maya, 3ds Max, Fusion 360, and more.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid educational email address",
+          "Currently enrolled or employed at educational institution",
+          "Account verification required"
+        ],
+        redemptionSteps: [
+          "Create Autodesk Education account",
+          "Verify your academic status",
+          "Browse and download software",
+          "Install with educational license"
+        ],
+        benefits: [
+          "Full professional software suite",
+          "3-year license included",
+          "Cloud storage and collaboration",
+          "Access to learning resources"
+        ],
+        expirationDate: "3-year educational license",
+        redemptionUrl: "https://www.autodesk.com/education/edu-software",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Additional entertainment offers
+      {
+        name: "Disney Plus Student Bundle",
+        company: "Disney",
+        category: "entertainment",
+        offerType: "discount",
+        discountAmount: "25% OFF",
+        description: "Student discount on Disney Plus, Hulu, and ESPN+ bundle with thousands of movies and shows.",
+        fullDescription: "Access to Disney Plus, Hulu (with ads), and ESPN+ at a discounted rate for students with content from Disney, Marvel, Star Wars, National Geographic, and more.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student verification",
+          "Currently enrolled in US college or university",
+          "Annual verification required"
+        ],
+        redemptionSteps: [
+          "Visit Disney Plus student page",
+          "Verify student status",
+          "Sign up for student bundle",
+          "Start streaming on all platforms"
+        ],
+        benefits: [
+          "Disney Plus full library",
+          "Hulu streaming included",
+          "ESPN+ sports content",
+          "Stream on multiple devices"
+        ],
+        expirationDate: "Valid during enrollment",
+        redemptionUrl: "https://disneyplus.com/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Additional fitness offers
+      {
+        name: "Adidas Student Discount",
+        company: "Adidas",
+        category: "fitness",
+        offerType: "discount",
+        discountAmount: "15% OFF",
+        description: "15% student discount on Adidas footwear, apparel, and accessories with UNiDAYS verification.",
+        fullDescription: "Exclusive student pricing on the latest Adidas products including shoes, athletic wear, and accessories with free shipping on qualifying orders.",
+        eligibleRoles: ["student"],
+        requirements: [
+          "Valid student verification through UNiDAYS",
+          "Currently enrolled in educational institution",
+          "Student status verification required"
+        ],
+        redemptionSteps: [
+          "Register with UNiDAYS",
+          "Verify your student status",
+          "Shop Adidas online",
+          "Apply student discount at checkout"
+        ],
+        benefits: [
+          "15% off all Adidas products",
+          "Free shipping on orders over $49",
+          "Access to exclusive releases",
+          "Student-only promotions"
+        ],
+        expirationDate: "Valid with student status",
+        redemptionUrl: "https://www.adidas.com/student-discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Additional retail offers
+      {
+        name: "Microsoft Surface Student Discount",
+        company: "Microsoft",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "UP TO $400 OFF",
+        description: "Save up to $400 on Surface devices including Surface Pro, Surface Laptop, and accessories.",
+        fullDescription: "Special education pricing on Microsoft Surface devices, Type Covers, Surface Pens, and other accessories for students and educators.",
+        eligibleRoles: ["student", "teacher"],
+        requirements: [
+          "Valid student or educator verification",
+          "Currently enrolled or employed at educational institution",
+          "Academic status verification required"
+        ],
+        redemptionSteps: [
+          "Visit Microsoft Education Store",
+          "Browse Surface devices",
+          "Verify your academic status",
+          "Complete purchase with education pricing"
+        ],
+        benefits: [
+          "Up to $400 off Surface devices",
+          "Discounts on accessories",
+          "Free shipping included",
+          "Microsoft warranty coverage"
+        ],
+        expirationDate: "Valid with academic status",
+        redemptionUrl: "https://www.microsoft.com/en-us/store/b/education",
         verificationRequired: true,
         isSchoolSpecific: false
       }
