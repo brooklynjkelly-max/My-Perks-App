@@ -44,9 +44,10 @@ export const userRoles = pgTable("user_roles", {
 
 export const userProfiles = pgTable("user_profiles", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  role: text("role").notNull(), // student, teacher, healthcare, fitness
+  roles: text("roles").array().notNull(), // student, teacher, healthcare, fitness, military, senior, disabled, athlete
   specificRole: text("specific_role"), // doctor, nurse, personal trainer, yoga instructor, etc.
   schoolName: text("school_name"), // school name for students/teachers
+  customDescription: text("custom_description"), // user's custom role description
   createdAt: timestamp("created_at").defaultNow(),
 });
 

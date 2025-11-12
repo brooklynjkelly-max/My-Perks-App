@@ -9,7 +9,7 @@ export interface IStorage {
   getOffersBySearch(query: string): Promise<Offer[]>;
   getOffersByFilters(filters: {
     category?: string;
-    role?: string;
+    roles?: string[];
     offerType?: string;
     search?: string;
     school?: string;
@@ -28,7 +28,7 @@ export interface IStorage {
   createUserRole(role: InsertUserRole): Promise<UserRole>;
   
   // Stats
-  getStats(role?: string): Promise<{
+  getStats(roles?: string[]): Promise<{
     totalOffers: number;
     freeOffers: number;
     newOffers: number;
@@ -74,6 +74,30 @@ export class MemStorage implements IStorage {
         description: "Personal trainer, yoga instructor, or fitness professional",
         icon: "bolt",
         colorClass: "orange"
+      },
+      {
+        name: "Military/Veteran",
+        description: "Active duty military, veteran, or military family member",
+        icon: "shield",
+        colorClass: "indigo"
+      },
+      {
+        name: "Senior Citizen",
+        description: "Adults 55+ or 60+ years of age",
+        icon: "user-group",
+        colorClass: "purple"
+      },
+      {
+        name: "Disabled/Accessibility",
+        description: "Individuals with disabilities or special accessibility needs",
+        icon: "accessibility",
+        colorClass: "teal"
+      },
+      {
+        name: "Athlete",
+        description: "Professional or amateur athlete",
+        icon: "trophy",
+        colorClass: "yellow"
       }
     ];
 
@@ -1259,6 +1283,258 @@ export class MemStorage implements IStorage {
         redemptionUrl: "https://www.microsoft.com/en-us/store/b/education",
         verificationRequired: true,
         isSchoolSpecific: false
+      },
+      // Military/Veteran offers
+      {
+        name: "Home Depot Military Discount",
+        company: "Home Depot",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "10% OFF",
+        description: "Everyday 10% military discount on purchases both in-store and online for active duty, veterans, retirees, and spouses.",
+        fullDescription: "Save 10% on eligible purchases every day at The Home Depot. Available to all active-duty service members, retirees, veterans, and their immediate family members.",
+        eligibleRoles: ["military/veteran"],
+        requirements: [
+          "Valid military ID or DD-214",
+          "Active duty, veteran, or spouse status",
+          "One-time online verification"
+        ],
+        redemptionSteps: [
+          "Visit Home Depot website and create account",
+          "Verify military status through ID.me",
+          "Shop online or in-store",
+          "Discount automatically applied"
+        ],
+        benefits: [
+          "10% off eligible purchases",
+          "Applies to both online and in-store",
+          "Year-round savings",
+          "Covers immediate family"
+        ],
+        expirationDate: "Valid with military status",
+        redemptionUrl: "https://www.homedepot.com/c/Military_Discount",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "ID.me Military Verification Benefits",
+        company: "ID.me",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free identity verification service unlocking exclusive military discounts from hundreds of brands and services.",
+        fullDescription: "One-time verification gives access to exclusive discounts from over 1,000 brands including Nike, Samsung, Microsoft, and more.",
+        eligibleRoles: ["military/veteran"],
+        requirements: [
+          "Valid military ID or DD-214",
+          "Active duty, veteran, or dependent status",
+          "Government-issued photo ID"
+        ],
+        redemptionSteps: [
+          "Visit ID.me and create free account",
+          "Upload military verification documents",
+          "Get verified within minutes",
+          "Access thousands of military discounts"
+        ],
+        benefits: [
+          "Free lifetime verification",
+          "Access to 1,000+ brand discounts",
+          "Secure identity protection",
+          "Works across multiple retailers"
+        ],
+        expirationDate: "Valid with military status",
+        redemptionUrl: "https://www.id.me/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Senior Citizen offers
+      {
+        name: "AARP Membership Benefits",
+        company: "AARP",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "$16/YEAR",
+        description: "AARP membership unlocks discounts on travel, dining, entertainment, insurance, and more for seniors 50+.",
+        fullDescription: "Access exclusive discounts at restaurants, hotels, car rentals, insurance, and healthcare services. Plus magazine subscription and advocacy benefits.",
+        eligibleRoles: ["senior citizen"],
+        requirements: [
+          "50 years of age or older",
+          "Annual membership fee $16",
+          "US resident"
+        ],
+        redemptionSteps: [
+          "Visit AARP website",
+          "Complete membership application",
+          "Pay annual membership fee",
+          "Receive membership card and access to discounts"
+        ],
+        benefits: [
+          "Discounts on travel and dining",
+          "Healthcare and insurance savings",
+          "Free magazine subscription",
+          "Financial and legal resources"
+        ],
+        expirationDate: "Annual renewal required",
+        redemptionUrl: "https://www.aarp.org/membership/",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Senior Citizen Amazon Prime Discount",
+        company: "Amazon",
+        category: "entertainment",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "Eligible seniors can get Amazon Prime for just $6.99/month with qualifying government assistance programs.",
+        fullDescription: "Access to free two-day shipping, Prime Video streaming, Prime Music, exclusive deals, and more at a discounted rate for qualifying seniors.",
+        eligibleRoles: ["senior citizen"],
+        requirements: [
+          "Valid EBT card or Medicaid proof",
+          "US resident",
+          "Government assistance program participation"
+        ],
+        redemptionSteps: [
+          "Visit Amazon Prime discount page",
+          "Upload EBT or Medicaid documentation",
+          "Complete verification process",
+          "Start Prime membership at discounted rate"
+        ],
+        benefits: [
+          "Free two-day shipping",
+          "Prime Video streaming",
+          "Prime Music access",
+          "Exclusive senior deals"
+        ],
+        expirationDate: "Valid with assistance program",
+        redemptionUrl: "https://www.amazon.com/prime",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Disabled/Accessibility offers
+      {
+        name: "Microsoft Disability Support",
+        company: "Microsoft",
+        category: "software",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free accessibility features and assistive technology support built into Windows and Microsoft products.",
+        fullDescription: "Access to Narrator screen reader, Magnifier, Speech Recognition, Eye Control, and other accessibility tools at no additional cost.",
+        eligibleRoles: ["disabled/accessibility"],
+        requirements: [
+          "Windows operating system",
+          "Microsoft account",
+          "No verification required"
+        ],
+        redemptionSteps: [
+          "Open Windows Settings",
+          "Navigate to Accessibility features",
+          "Enable desired assistive technologies",
+          "Customize settings for your needs"
+        ],
+        benefits: [
+          "Screen reader and magnifier",
+          "Speech recognition",
+          "Eye control technology",
+          "Closed captions and live transcription"
+        ],
+        expirationDate: "Available on all Windows devices",
+        redemptionUrl: "https://www.microsoft.com/en-us/accessibility",
+        verificationRequired: false,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Access Pass - National Parks",
+        company: "National Park Service",
+        category: "entertainment",
+        offerType: "free",
+        discountAmount: "FREE",
+        description: "Free lifetime pass to national parks and federal recreational lands for US citizens with permanent disabilities.",
+        fullDescription: "Provides access to over 2,000 federal recreation sites including national parks, wildlife refuges, and forests. Includes discounts on amenity fees.",
+        eligibleRoles: ["disabled/accessibility"],
+        requirements: [
+          "US citizen or permanent resident",
+          "Permanent disability documentation",
+          "Medical documentation or benefits statement"
+        ],
+        redemptionSteps: [
+          "Visit any federal recreation site in person",
+          "Present disability documentation",
+          "Complete application form",
+          "Receive lifetime Access Pass"
+        ],
+        benefits: [
+          "Free entrance to 2,000+ sites",
+          "Discounts on camping and amenities",
+          "Lifetime validity",
+          "Covers pass holder and guests"
+        ],
+        expirationDate: "Lifetime pass",
+        redemptionUrl: "https://www.nps.gov/subjects/accessibility/access-pass.htm",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      // Athlete offers
+      {
+        name: "Oakley SI Program",
+        company: "Oakley",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "50% OFF",
+        description: "Exclusive discounts on Oakley sunglasses, apparel, and gear for professional athletes and fitness professionals.",
+        fullDescription: "Access to Oakley Standard Issue program with up to 50% off performance eyewear, apparel, and accessories designed for athletes.",
+        eligibleRoles: ["athlete", "fitness instructor"],
+        requirements: [
+          "Professional athlete status",
+          "Sponsored athlete agreement OR",
+          "Certified fitness professional credentials"
+        ],
+        redemptionSteps: [
+          "Apply for Oakley SI program",
+          "Submit athlete credentials or certifications",
+          "Await approval (1-2 weeks)",
+          "Shop with exclusive pricing"
+        ],
+        benefits: [
+          "Up to 50% off eyewear",
+          "Performance apparel discounts",
+          "Early access to new products",
+          "Exclusive athlete-only collections"
+        ],
+        expirationDate: "Valid with active status",
+        redemptionUrl: "https://www.oakley.com/en-us/category/standard-issue",
+        verificationRequired: true,
+        isSchoolSpecific: false
+      },
+      {
+        name: "Athlete Discount Network",
+        company: "GovX",
+        category: "retail",
+        offerType: "discount",
+        discountAmount: "UP TO 40% OFF",
+        description: "Exclusive shopping platform for athletes with discounts on top sports brands, nutrition, and recovery products.",
+        fullDescription: "Access to exclusive pricing from brands like Under Armour, Garmin, GoPro, and more. Membership benefits include athlete-only deals and early product access.",
+        eligibleRoles: ["athlete"],
+        requirements: [
+          "Professional or collegiate athlete status",
+          "Team or league affiliation",
+          "Athletic organization verification"
+        ],
+        redemptionSteps: [
+          "Create GovX ID account",
+          "Verify athlete status",
+          "Browse exclusive marketplace",
+          "Purchase with athlete pricing"
+        ],
+        benefits: [
+          "Discounts from 300+ brands",
+          "Up to 40% off sports equipment",
+          "Nutrition and recovery products",
+          "Performance gear savings"
+        ],
+        expirationDate: "Valid with active athlete status",
+        redemptionUrl: "https://www.govx.com/",
+        verificationRequired: true,
+        isSchoolSpecific: false
       }
     ];
 
@@ -1296,7 +1572,7 @@ export class MemStorage implements IStorage {
 
   async getOffersByFilters(filters: {
     category?: string;
-    role?: string; 
+    roles?: string[]; 
     offerType?: string;
     search?: string;
     school?: string;
@@ -1307,9 +1583,11 @@ export class MemStorage implements IStorage {
       offers = offers.filter(offer => offer.category === filters.category);
     }
 
-    if (filters.role) {
+    if (filters.roles && filters.roles.length > 0) {
       offers = offers.filter(offer => 
-        offer.eligibleRoles.includes(filters.role!.toLowerCase())
+        filters.roles!.some(role => 
+          offer.eligibleRoles.includes(role.toLowerCase())
+        )
       );
     }
 
@@ -1352,6 +1630,7 @@ export class MemStorage implements IStorage {
     const offer: Offer = {
       ...insertOffer,
       id,
+      expirationDate: insertOffer.expirationDate ?? null,
       createdAt: new Date(),
       isActive: insertOffer.isActive ?? true,
       discountAmount: insertOffer.discountAmount ?? null,
@@ -1396,7 +1675,7 @@ export class MemStorage implements IStorage {
     return role;
   }
 
-  async getStats(role?: string): Promise<{
+  async getStats(roles?: string[]): Promise<{
     totalOffers: number;
     freeOffers: number;
     newOffers: number; 
@@ -1404,9 +1683,9 @@ export class MemStorage implements IStorage {
   }> {
     let offers = Array.from(this.offers.values()).filter(offer => offer.isActive);
     
-    if (role) {
+    if (roles && roles.length > 0) {
       offers = offers.filter(offer => 
-        offer.eligibleRoles.includes(role.toLowerCase())
+        roles.some(role => offer.eligibleRoles.includes(role.toLowerCase()))
       );
     }
 

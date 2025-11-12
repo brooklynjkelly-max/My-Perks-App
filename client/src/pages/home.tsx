@@ -1,39 +1,30 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/header";
 import { SearchFilters } from "@/components/search-filters";
 import { CategoryGrid } from "@/components/category-grid";
 import { OfferCard } from "@/components/offer-card";
 import { OfferDetailModal } from "@/components/offer-detail-modal";
-import { RoleSelectionModal } from "@/components/role-selection-modal";
 import type { Offer } from "@shared/schema";
 
 export default function Home() {
-  const [selectedRole, setSelectedRole] = useState<string>("");
+  const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
   const [selectedSchool, setSelectedSchool] = useState<string>("");
   const [selectedSpecificRole, setSelectedSpecificRole] = useState<string>("");
+  const [customDescription, setCustomDescription] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [selectedOffer, setSelectedOffer] = useState<Offer | null>(null);
   const [isOfferModalOpen, setIsOfferModalOpen] = useState(false);
-  const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
-
-  // Show role selection on first visit
-  useEffect(() => {
-    if (!selectedRole) {
-      const timer = setTimeout(() => {
-        setIsRoleModalOpen(true);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [selectedRole]);
 
   // Build query parameters for filtering
   const queryParams = new URLSearchParams();
   if (selectedCategory) queryParams.set('category', selectedCategory);
-  if (selectedRole) queryParams.set('role', selectedRole.toLowerCase());
+  if (selectedRoles.length > 0) {
+    selectedRoles.forEach(role => queryParams.append('roles', role.toLowerCase()));
+  }
   if (selectedStatus) queryParams.set('offerType', selectedStatus);
   if (searchQuery) queryParams.set('search', searchQuery);
   if (selectedSchool) queryParams.set('school', selectedSchool);
@@ -51,7 +42,7 @@ export default function Home() {
     newOffers: number;
     expiringSoon: number;
   }>({
-    queryKey: ["/api/stats", selectedRole ? { role: selectedRole.toLowerCase() } : {}],
+    queryKey: ["/api/stats", selectedRoles.length > 0 ? { roles: selectedRoles.map(r => r.toLowerCase()) } : {}],
   });
 
   const handleViewOfferDetails = (offer: Offer) => {
@@ -63,10 +54,11 @@ export default function Home() {
     setSelectedCategory(categoryId);
   };
 
-  const handleRoleChange = (role: string, school?: string, specificRole?: string) => {
-    setSelectedRole(role);
+  const handleRoleChange = (roles: string[], school?: string, specificRole?: string, customDesc?: string) => {
+    setSelectedRoles(roles);
     setSelectedSchool(school || "");
     setSelectedSpecificRole(specificRole || "");
+    setCustomDescription(customDesc || "");
   };
 
   const sortedOffers = offers ? [...offers].sort((a, b) => {
@@ -87,9 +79,10 @@ export default function Home() {
   return (
     <div className="font-inter bg-slate-50 text-slate-800 min-h-screen">
       <Header 
-        selectedRole={selectedRole}
+        selectedRoles={selectedRoles}
         selectedSchool={selectedSchool}
         selectedSpecificRole={selectedSpecificRole}
+        customDescription={customDescription}
         onRoleChange={handleRoleChange}
       />
 
@@ -252,15 +245,6 @@ export default function Home() {
       </footer>
 
       {/* Modals */}
-      <RoleSelectionModal 
-        isOpen={isRoleModalOpen}
-        onClose={() => setIsRoleModalOpen(false)}
-        onRoleSelect={(role: string, school?: string, specificRole?: string) => {
-          handleRoleChange(role, school, specificRole);
-          setIsRoleModalOpen(false);
-        }}
-      />
-
       <OfferDetailModal
         offer={selectedOffer}
         isOpen={isOfferModalOpen}

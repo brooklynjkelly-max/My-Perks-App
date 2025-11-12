@@ -6,11 +6,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all offers with optional filters
   app.get("/api/offers", async (req, res) => {
     try {
-      const { category, role, offerType, search, school } = req.query;
+      const { category, role, roles, offerType, search, school } = req.query;
+      
+      let rolesList: string[] = [];
+      if (roles) {
+        rolesList = Array.isArray(roles) ? roles as string[] : [roles as string];
+      } else if (role) {
+        rolesList = [role as string];
+      }
       
       const filters = {
         category: category as string,
-        role: role as string,
+        roles: rolesList.length > 0 ? rolesList : undefined,
         offerType: offerType as string,
         search: search as string,
         school: school as string
@@ -69,8 +76,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get statistics
   app.get("/api/stats", async (req, res) => {
     try {
-      const { role } = req.query;
-      const stats = await storage.getStats(role as string);
+      const { role, roles } = req.query;
+      let rolesList: string[] = [];
+      if (roles) {
+        rolesList = Array.isArray(roles) ? roles as string[] : [roles as string];
+      } else if (role) {
+        rolesList = [role as string];
+      }
+      const stats = await storage.getStats(rolesList.length > 0 ? rolesList : undefined);
       res.json(stats);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch stats" });

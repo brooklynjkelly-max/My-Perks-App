@@ -2,13 +2,14 @@ import { useState } from "react";
 import { RoleSelectionModal } from "./role-selection-modal";
 
 interface HeaderProps {
-  selectedRole?: string;
+  selectedRoles?: string[];
   selectedSchool?: string;
   selectedSpecificRole?: string;
-  onRoleChange: (role: string, school?: string, specificRole?: string) => void;
+  customDescription?: string;
+  onRoleChange: (roles: string[], school?: string, specificRole?: string, customDescription?: string) => void;
 }
 
-export function Header({ selectedRole, selectedSchool, selectedSpecificRole, onRoleChange }: HeaderProps) {
+export function Header({ selectedRoles, selectedSchool, selectedSpecificRole, customDescription, onRoleChange }: HeaderProps) {
   const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
 
   const handleToggleProfile = () => {
@@ -30,11 +31,20 @@ export function Header({ selectedRole, selectedSchool, selectedSpecificRole, onR
             </div>
             
             <div className="flex items-center space-x-4">
-              {selectedRole && (
-                <div className="flex items-center space-x-2">
-                  <span className="px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
-                    {selectedSpecificRole ? selectedSpecificRole.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase()) : selectedRole}
-                  </span>
+              {selectedRoles && selectedRoles.length > 0 && (
+                <div className="flex items-center gap-2 flex-wrap">
+                  {selectedRoles.slice(0, 2).map((role, index) => (
+                    <span key={index} className="px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
+                      {selectedSpecificRole && index === 0 
+                        ? selectedSpecificRole.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase()) 
+                        : role}
+                    </span>
+                  ))}
+                  {selectedRoles.length > 2 && (
+                    <span className="px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
+                      +{selectedRoles.length - 2}
+                    </span>
+                  )}
                   {selectedSchool && (
                     <span className="px-3 py-1 bg-secondary/10 text-secondary text-sm font-medium rounded-full">
                       {selectedSchool}
@@ -59,10 +69,14 @@ export function Header({ selectedRole, selectedSchool, selectedSpecificRole, onR
       <RoleSelectionModal 
         isOpen={isRoleModalOpen}
         onClose={() => setIsRoleModalOpen(false)}
-        onRoleSelect={(role: string, school?: string, specificRole?: string) => {
-          onRoleChange(role, school, specificRole);
+        onRoleSelect={(roles: string[], school?: string, specificRole?: string, customDescription?: string) => {
+          onRoleChange(roles, school, specificRole, customDescription);
           setIsRoleModalOpen(false);
         }}
+        initialRoles={selectedRoles}
+        initialSchool={selectedSchool}
+        initialSpecificRole={selectedSpecificRole}
+        initialCustomDescription={customDescription}
       />
     </>
   );
